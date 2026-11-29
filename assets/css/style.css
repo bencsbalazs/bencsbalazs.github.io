@@ -37,15 +37,6 @@ iframe {
   margin: 0 auto;
 }
 
-#forkMeOnGithub {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 10em;
-  height: 10em;
-  z-index: 999;
-}
-
 section {
   padding: clamp(2.5rem, 5vw, 3.75rem) 0;
   overflow: hidden;
@@ -301,7 +292,7 @@ nav a:hover {
 }
 .btn:active {
   box-shadow: none;
-  background-color: #135cbc;
+  background-color: rgb(18.8928571429, 92, 188.1071428571);
 }
 
 .btn-primary {
@@ -364,7 +355,6 @@ nav a:hover {
   font-weight: 500;
   letter-spacing: 0.25px;
   background-color: #f8f9fa;
-  color: #5f6368;
   border: 1px solid #dadce0;
 }
 
