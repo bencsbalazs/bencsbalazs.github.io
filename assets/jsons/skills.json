@@ -43,7 +43,9 @@
         "skills": [
           {"text": "Python", "level": 5},
           {"text": "Node", "level": 4},
-          {"text": "PHP", "level": 3}
+          {"text": "PHP", "level": 3},
+          {"text": "Bash", "level": 4},
+          {"text": "Java", "level": 2}
         ]
       },
       {
@@ -71,17 +73,14 @@
         ]
       },
       {
-        "groupName": "Data-viz",
-        "skills": [
-          {"text": "Plotly", "level": 4},
-          {"text": "GraphQL", "level": 2}
-        ]
+        "groupName": "Vector Database",
+        "skills": [{"text": "Chroma", "level": 1}]
       }
     ]
   },
-  "data_ai": {
+  "devops_cloud": {
     "title": "Devops & Cloud",
-    "icon": "bi-robot",
+    "icon": "bi-cloud-arrow-up",
     "skills": [
       {
         "groupName": "Infrastructure",
@@ -117,21 +116,41 @@
       }
     ]
   },
-  "mobile_web": {
-    "title": "Mobile & AI",
-    "icon": "bi-phone",
+  "ai": {
+    "title": "Artificial Intelligence",
+    "icon": "bi-robot",
     "skills": [
       {
-        "groupName": "Mobile",
-        "skills": [{"text": "Flutter", "level": 3}]
+        "groupName": "Large Language Models",
+        "skills": [
+          {"text": "OpenAI GPT", "level": 1},
+          {"text": "Anthropic Claude", "level": 1},
+          {"text": "Microsoft Copilot", "level": 1},
+          {"text": "Google Gemini", "level": 1},
+          {"text": "OLLAMA/Qwen", "level": 1}
+        ]
       },
       {
-        "groupName": "AI",
+        "groupName": "AI Frameworks",
         "skills": [
-          {"text": "ChatGPT", "level": 4},
-          {"text": "Gemini CLI", "level": 4},
-          {"text": "pyTorch", "level": 3},
-          {"text": "TensorFlow", "level": 3}
+          {"text": "LangChain", "level": 1},
+          {"text": "LangGraph", "level": 1},
+          {"text": "Local Inference (Ollama, vLLM)", "level": 1}
+        ]
+      },
+      {
+        "groupName": "AI Concept",
+        "skills": [
+          {"text": "Retrieval-Augmented Generation (RAG)", "level": 1},
+          {"text": "Prompt Engineering & Evaluation", "level": 1},
+          {"text": "Agentic AI", "level": 1}
+        ]
+      },
+      {
+        "groupName": "AI Platform",
+        "skills": [
+          {"text": "Tensorflow", "level": 1},
+          {"text": "PyTorch", "level": 1}
         ]
       }
     ]
@@ -140,6 +159,13 @@
     "title": "Tools & Methodologies",
     "icon": "bi-tools",
     "skills": [
+      {
+        "groupName": "Mobile",
+        "skills": [
+          {"text": "Flutter", "level": 3},
+          {"text": "Kotlin", "level": 3}
+        ]
+      },
       {
         "groupName": "Agile & Version control",
         "skills": [
@@ -151,12 +177,18 @@
         ]
       },
       {
-        "groupName": "Clean code",
+        "groupName": "Architecture",
+        "skills": [
+          {"text": "DDD", "level": 3},
+          {"text": "Event Sourcing", "level": 3},
+          {"text": "Clean Code", "level": 3}
+        ]
+      },
+      {
+        "groupName": "Methodologies",
         "skills": [
           {"text": "TDD", "level": 4},
-          {"text": "BDD", "level": 4},
-          {"text": "DDD", "level": 3},
-          {"text": "Event Sourcing", "level": 3}
+          {"text": "BDD", "level": 4}
         ]
       },
       {
