@@ -1,36 +1,42 @@
 [
   {
     "icon": "bi bi-robot",
+    "graphic": "agentic",
     "title": "Agentic workflows",
     "link": "",
     "description": "I design and build autonomous, tool-using AI workflows with LangChain and LangGraph to orchestrate complex multi-step tasks. By combining structured orchestration, guardrails, and clean API integrations, I turn experimental agents into dependable production systems."
   },
   {
     "icon": "bi bi-database-check",
+    "graphic": "rag",
     "title": "RAG",
     "link": "",
     "description": "I architect end-to-end Retrieval-Augmented Generation systems that ground LLM responses in your organization's domain knowledge using vector databases like Chroma and semantic retrieval. My focus is on accurate, traceable knowledge discovery across complex enterprise and scientific corpora."
   },
   {
     "icon": "bi bi-hdd-network",
+    "graphic": "private-ai",
     "title": "Private / Local AI Infrastructure",
     "link": "",
     "description": "I deploy self-hosted, privacy-first LLM infrastructure using Ollama, vLLM, Docker, and Kubernetes so sensitive data never leaves your network. Built for regulated enterprise and scientific environments, these setups deliver predictable performance and compliance without external API lock-in."
   },
   {
     "icon": "bi bi-clipboard-check",
+    "graphic": "eval-quality",
     "title": "AI Evaluation & Quality Engineering",
     "link": "",
     "description": "I establish deterministic evaluation frameworks, automated test suites, and CI/CD quality gates across both traditional software and LLM-powered systems. Using Pytest, Cypress, SonarQube, and structured prompt benchmarks, I ensure every release remains auditable, reliable, and measurable."
   },
   {
     "icon": "bi bi-gear-wide-connected",
+    "graphic": "automation",
     "title": "Automation & Internal Tooling",
     "link": "",
     "description": "I build and modernize role-based web applications and workflow automation tools using Python (Django, Flask, FastAPI), TypeScript, and PostgreSQL. From fault tracking to audit and request management platforms, I turn complex operational bottlenecks into maintainable software."
   },
   {
     "icon": "bi bi-mortarboard",
+    "graphic": "mentoring",
     "title": "Mentoring & Engineering Enablement",
     "link": "",
     "description": "With 800+ hours of teaching and hands-on team coaching, I help developers adopt Extreme Programming practices (TDD, BDD, DDD), clean architecture, and practical AI workflows. Through workshops, pairing, and technical guidance, I elevate team autonomy and engineering craftsmanship."

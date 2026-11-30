@@ -3,6 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <meta
+      name="description"
+      content="Portfolio, open-source work and services of Balázs Bencs." />
+    <meta
       content="width=device-width, initial-scale=1.0"
       name="viewport" />
     <title>Balázs Bencs' portfolio</title>
@@ -51,6 +54,7 @@
 
   <body>
     <button
+      type="button"
       class="bi bi-list mobile-nav-toggle d-none"
       aria-label="Toggle mobile navigation"></button>
 
@@ -377,9 +381,11 @@
       </section>
       <section id="services">
         <div class="container">
-          <div class="section-title">
+          <div class="section-title mb-4">
             <p class="lead text-muted">I can help Your company with...</p>
           </div>
+        </div>
+        <div class="container-fluid px-3 px-md-4 px-xxl-5">
           <services-section src="/assets/jsons/services.json"> </services-section>
         </div>
       </section>
@@ -513,7 +519,6 @@
     <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
     <script src="assets/vendor/marked.min.js"></script>
     <script
-      type="text/javascript"
       async
       src="//cdn.credly.com/assets/utilities/embed.js"></script>
     <script
