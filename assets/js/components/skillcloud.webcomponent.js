@@ -18,7 +18,12 @@ class SkillCloud extends HTMLElement {
     _setupStylesAndScripts() {
         this.bootstrapCSS = this._createLink("/assets/vendor/bootstrap/css/bootstrap.min.css", "stylesheet");
         this.customCSS = this._createLink("/assets/css/style.css", "stylesheet");
-        this.bootstrapIcons = this._createLink("https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css", "stylesheet");
+        this.bootstrapIcons = this._createLink(
+            "https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css",
+            "stylesheet",
+            "sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+",
+            "anonymous"
+        );
         this.bootstrapJS = this._createScript("/assets/vendor/bootstrap/js/bootstrap.bundle.min.js");
     }
 
@@ -29,10 +34,16 @@ class SkillCloud extends HTMLElement {
      * @returns {HTMLLinkElement}
      * @private
      */
-    _createLink(href, rel) {
+    _createLink(href, rel, integrity, crossOrigin) {
         const link = document.createElement("link");
         link.setAttribute("rel", rel);
         link.setAttribute("href", href);
+        if (integrity) {
+            link.setAttribute("integrity", integrity);
+        }
+        if (crossOrigin) {
+            link.setAttribute("crossorigin", crossOrigin);
+        }
         return link;
     }
 

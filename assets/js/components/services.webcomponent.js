@@ -94,7 +94,7 @@ class ServicesSection extends HTMLElement {
             this.#teardownSpotlightInteractions();
             this.shadowRoot.innerHTML = `
                 <link rel="stylesheet" href="/assets/vendor/bootstrap/css/bootstrap.min.css">
-                <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+                <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+" crossorigin="anonymous">
                 <div class="alert alert-danger text-center my-4 mx-auto" style="max-width: 500px;" role="alert">
                     <i class="bi bi-exclamation-triangle-fill me-2" aria-hidden="true"></i>Failed to load services. Please try again later.
                 </div>
@@ -403,7 +403,7 @@ class ServicesSection extends HTMLElement {
 
         this.shadowRoot.innerHTML = `
             <link rel="stylesheet" href="/assets/vendor/bootstrap/css/bootstrap.min.css">
-            <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+            <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+" crossorigin="anonymous">
             <link rel="stylesheet" href="/assets/css/style.css">
             <style>
                 @property --service-spot-inner {
