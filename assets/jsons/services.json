@@ -1,56 +1,38 @@
 [
   {
     "icon": "bi bi-robot",
-    "title": "Node, TypeScript",
+    "title": "Agentic workflows",
     "link": "",
-    "description": "I build modern, scalable web applications using TypeScript and Node.js. My expertise includes Angular, Express, Mocha, and Lerna—allowing me to deliver robust, well-structured backend and frontend solutions."
+    "description": "I design and build autonomous, tool-using AI workflows with LangChain and LangGraph to orchestrate complex multi-step tasks. By combining structured orchestration, guardrails, and clean API integrations, I turn experimental agents into dependable production systems."
   },
   {
-    "icon": "bi bi-card-checklist",
-    "title": "Python",
+    "icon": "bi bi-database-check",
+    "title": "RAG",
     "link": "",
-    "description": "I use Python for backend development, automation, and data processing. Whether it's Django, Flask, or FastAPI, I create reliable and efficient systems tailored to business needs and performance goals."
+    "description": "I architect end-to-end Retrieval-Augmented Generation systems that ground LLM responses in your organization's domain knowledge using vector databases like Chroma and semantic retrieval. My focus is on accurate, traceable knowledge discovery across complex enterprise and scientific corpora."
   },
   {
-    "icon": "bi bi-bar-chart",
-    "title": "AI",
+    "icon": "bi bi-hdd-network",
+    "title": "Private / Local AI Infrastructure",
     "link": "",
-    "description": "I integrate AI solutions like ChatGPT and Google Gemini into software workflows. These tools help automate repetitive tasks, enhance user experiences, and unlock data-driven intelligence for applications."
+    "description": "I deploy self-hosted, privacy-first LLM infrastructure using Ollama, vLLM, Docker, and Kubernetes so sensitive data never leaves your network. Built for regulated enterprise and scientific environments, these setups deliver predictable performance and compliance without external API lock-in."
   },
   {
-    "icon": "bi bi-binoculars",
-    "title": "Agile Methodologies",
+    "icon": "bi bi-clipboard-check",
+    "title": "AI Evaluation & Quality Engineering",
     "link": "",
-    "description": "I work within Agile frameworks such as Scrum and Kanban, supporting both team efficiency and iterative delivery. I also mentor teams to adopt agile mindsets and improve their collaboration practices."
+    "description": "I establish deterministic evaluation frameworks, automated test suites, and CI/CD quality gates across both traditional software and LLM-powered systems. Using Pytest, Cypress, SonarQube, and structured prompt benchmarks, I ensure every release remains auditable, reliable, and measurable."
   },
   {
-    "icon": "bi bi-brightness-high",
-    "title": "Cloud Solutions",
+    "icon": "bi bi-gear-wide-connected",
+    "title": "Automation & Internal Tooling",
     "link": "",
-    "description": "I design and deploy platform-independent applications using Docker and Kubernetes. I have hands-on experience with AWS, Google Cloud Platform, and on-premise environments to meet various scaling needs."
+    "description": "I build and modernize role-based web applications and workflow automation tools using Python (Django, Flask, FastAPI), TypeScript, and PostgreSQL. From fault tracking to audit and request management platforms, I turn complex operational bottlenecks into maintainable software."
   },
   {
-    "icon": "bi bi-calendar4-week",
-    "title": "Extreme Programming (XP)",
+    "icon": "bi bi-mortarboard",
+    "title": "Mentoring & Engineering Enablement",
     "link": "",
-    "description": "I apply XP techniques like Test-Driven Development (TDD), Behavior-Driven Development (BDD), and Domain-Driven Design (DDD) to ensure clean, maintainable, and production-ready code from day one."
-  },
-  {
-    "icon": "bi bi-calendar4-week",
-    "title": "Docker",
-    "link": "",
-    "description": "I build containerized applications using Docker for fast deployment and seamless scaling. I also configure Docker Compose and Docker Swarm environments to streamline development and testing."
-  },
-  {
-    "icon": "bi bi-calendar4-week",
-    "title": "CI/CD Automation",
-    "link": "",
-    "description": "I implement automated Continuous Integration and Continuous Delivery pipelines using tools like GitHub Actions and GitLab CI/CD. This reduces deployment time and improves software stability."
-  },
-  {
-    "icon": "bi bi-calendar4-week",
-    "title": "Quality",
-    "link": "",
-    "description": "I prioritize code quality through automated tests and coverage analysis. My approach ensures that applications are reliable, maintainable, and meet high engineering standards in both development and production."
+    "description": "With 800+ hours of teaching and hands-on team coaching, I help developers adopt Extreme Programming practices (TDD, BDD, DDD), clean architecture, and practical AI workflows. Through workshops, pairing, and technical guidance, I elevate team autonomy and engineering craftsmanship."
   }
 ]

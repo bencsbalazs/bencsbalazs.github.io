@@ -103,7 +103,7 @@ import { on, select } from './helpers.js';
         { path: './components/project.webcomponent.js', components: { 'my-projects-portfolio': 'default' } },
         { path: './components/feedbacks.webcomponent.js', components: { 'show-feedbacks': 'default' } },
         { path: './components/avatar.webcomponent.js', components: { 'animated-avatar': 'default' } },
-
+        { path: './components/services.webcomponent.js', components: { 'services-section': 'default' } },
     ];
 
     for (const component of componentsToRegister) {
