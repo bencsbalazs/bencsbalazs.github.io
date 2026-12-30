@@ -1,5 +1,29 @@
 [
   {
+    "title": "Local AI",
+    "description": "A ChatGPT-like web chat application powered by a local LLM (Qwen2.5:7b via Ollama) with no external API keys, fees, or data leaving the machine. Built with a Python Flask backend and a lightweight HTML, CSS, and JavaScript frontend, it streams real-time NDJSON chunks from the local Ollama server to the browser for fast, private conversational AI.",
+    "image": "/assets/img/projects/local-ai.svg",
+    "link": "https://github.com/bencsbalazs/local-llm-chat",
+    "date": "2026-08-01",
+    "tags": ["Own project (learn/practice)", "AI", "Flask", "Python"]
+  },
+  {
+    "title": "Local CICD pipeline with AI",
+    "description": "A fully automated, 8-stage local DevSecOps pipeline featuring an Ollama-powered AI Auto-Fixer (qwen2.5-coder) that detects linting (Ruff) or unit test (Pytest) failures, patches the code, and automatically opens a Merge Request in a self-hosted GitLab CE instance. Integrates SonarQube, Snyk, Gitleaks, Trivy, multi-stage Docker builds, and Kind Kubernetes deployment with a full Kafka, Logstash, Elasticsearch, and Kibana observability stack.",
+    "image": "/assets/img/projects/local-pipeline.svg",
+    "link": "https://github.com/bencsbalazs/localpipeline",
+    "date": "2026-06-03",
+    "tags": ["Own project (learn/practice)", "AI", "CICD", "Python"]
+  },
+  {
+    "title": "Small Apps",
+    "description": "A collection of interactive mini-applications and experiments accessible from the footer of this site, built with vanilla JavaScript, Web Components, and CSS:\n- Good to know: Distance of Makó and Jerusalem (geoid), first 5000 decimals of π, Tabernacle cost estimator, and Swedish & Hungarian inventions timeline.\n- Well-being: Positive Mantras, Autogen Training, Maslow Pyramid, and Smiling Faces slideshow.\n- Learning & Framework: SCORM 1.2 Content Frame and Swedish vocabulary & grammar learning materials.",
+    "image": "/assets/img/projects/small-apps.svg",
+    "link": "/app/index.html",
+    "date": "2025 - 2026",
+    "tags": ["Own project (learn/practice)", "JavaScript", "Web Components"]
+  },
+  {
     "title": "Fault Tracker",
     "description": "FaultTracker is a Django-based web application designed to manage fault reports through a role-based workflow. It supports multiple user roles—User, System Owner (SO), Performance Working Group (PWG), and Admin—each with specific permissions. Users can submit faults with details like title, description, category, tags, and timestamps. The system tracks status changes, allows manual data entry and API imports, and ensures a structured, auditable resolution process.",
     "image": "/assets/img/projects/faulttracker.png",

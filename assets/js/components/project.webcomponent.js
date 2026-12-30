@@ -68,6 +68,13 @@ class ProjectsSection extends HTMLElement {
                 isExternal: true
             };
         }
+        if (link.startsWith('/app')) {
+            return {
+                icon: 'bi-grid-fill',
+                label: 'Apps',
+                isExternal: true
+            };
+        }
         return {
             icon: 'bi-box-arrow-up-right',
             label: 'Repository',

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200" fill="none">
+  <defs>
+    <linearGradient id="lp-blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1a73e8"/>
+      <stop offset="100%" stop-color="#00897b"/>
+    </linearGradient>
+    <linearGradient id="lp-ai" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#1a73e8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Pipeline rail -->
+  <line x1="56" y1="74" x2="364" y2="74" stroke="#dadce0" stroke-width="3" stroke-linecap="round"/>
+  <line x1="56" y1="74" x2="364" y2="74" stroke="url(#lp-blue)" stroke-width="3" stroke-dasharray="8 6" stroke-linecap="round"/>
+
+  <!-- Stage 1: Lint & Test -->
+  <g transform="translate(36, 46)">
+    <rect width="58" height="56" rx="14" fill="#ffffff" stroke="#1a73e8" stroke-width="2.2"/>
+    <path d="M21 24 L27 30 L38 18" stroke="#1a73e8" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="29" y="46" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="#202124">Test</text>
+  </g>
+
+  <!-- Stage 2: Security Scan -->
+  <g transform="translate(132, 46)">
+    <rect width="58" height="56" rx="14" fill="#ffffff" stroke="#00897b" stroke-width="2.2"/>
+    <path d="M29 14 L39 18 V26 C39 32 34.5 36 29 38 C23.5 36 19 32 19 26 V18 Z" fill="#e0f2f1" stroke="#00897b" stroke-width="2" stroke-linejoin="round"/>
+    <text x="29" y="48" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="#202124">Scan</text>
+  </g>
+
+  <!-- Stage 3: Docker Build -->
+  <g transform="translate(228, 46)">
+    <rect width="58" height="56" rx="14" fill="#ffffff" stroke="#1a73e8" stroke-width="2.2"/>
+    <rect x="18" y="16" width="9" height="8" rx="2" fill="#1a73e8" opacity="0.85"/>
+    <rect x="29" y="16" width="9" height="8" rx="2" fill="#1a73e8" opacity="0.6"/>
+    <rect x="23" y="26" width="11" height="8" rx="2" fill="#1a73e8"/>
+    <text x="29" y="47" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="#202124">Build</text>
+  </g>
+
+  <!-- Stage 4: K8s Deploy -->
+  <g transform="translate(324, 46)">
+    <rect width="58" height="56" rx="14" fill="#1e8e3e" stroke="#1e8e3e" stroke-width="2.2"/>
+    <polygon points="29,14 39,20 39,31 29,37 19,31 19,20" fill="#ffffff" fill-opacity="0.2" stroke="#ffffff" stroke-width="2"/>
+    <circle cx="29" cy="25.5" r="3" fill="#ffffff"/>
+    <text x="29" y="48" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="#ffffff">K8s</text>
+  </g>
+
+  <!-- AI Auto-Fix feedback loop below Test & Scan -->
+  <path d="M65 104 C65 148, 108 158, 148 158 H238 C288 158, 353 146, 353 106" stroke="url(#lp-ai)" stroke-width="2.4" stroke-dasharray="5 4" fill="none"/>
+  <!-- Arrowhead returning into Test stage -->
+  <path d="M59 112 L65 102 L71 112" stroke="#7c3aed" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- AI Auto-Fixer pill badge -->
+  <rect x="128" y="138" width="164" height="38" rx="19" fill="#ffffff" stroke="url(#lp-ai)" stroke-width="2"/>
+  <circle cx="150" cy="157" r="11" fill="#f3e8fd"/>
+  <path d="M150 149 L152.3 154.7 L158 157 L152.3 159.3 L150 165 L147.7 159.3 L142 157 L147.7 154.7 Z" fill="#7c3aed"/>
+  <text x="169" y="155" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#202124">AI Auto-Fixer</text>
+  <text x="169" y="167" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="500" fill="#5f6368">Ollama · Auto GitLab MR</text>
+</svg>

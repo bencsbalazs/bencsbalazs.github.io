@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200" fill="none">
+  <!-- Decorative subtle grid dots -->
+  <g fill="#dadce0" opacity="0.65">
+    <circle cx="48" cy="34" r="2"/><circle cx="72" cy="34" r="2"/><circle cx="348" cy="166" r="2"/><circle cx="372" cy="166" r="2"/>
+  </g>
+
+  <!-- Tile 1: Decimals of Pi -->
+  <g transform="translate(52, 28)">
+    <rect width="92" height="66" rx="14" fill="#ffffff" stroke="#1a73e8" stroke-opacity="0.35" stroke-width="2"/>
+    <rect x="10" y="10" width="32" height="32" rx="9" fill="#e8f0fe"/>
+    <text x="26" y="33" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="700" fill="#1a73e8">&#960;</text>
+    <text x="50" y="25" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="#202124">5000</text>
+    <text x="50" y="37" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#5f6368">digits</text>
+    <text x="12" y="55" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="600" fill="#1a73e8">Good to know</text>
+  </g>
+
+  <!-- Tile 2: Positive Mantras -->
+  <g transform="translate(164, 28)">
+    <rect width="92" height="66" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="2"/>
+    <circle cx="46" cy="27" r="14" fill="#38bdf8" fill-opacity="0.18"/>
+    <path d="M46 17 L48.5 24.5 L56 27 L48.5 29.5 L46 37 L43.5 29.5 L36 27 L43.5 24.5 Z" fill="#7dd3fc"/>
+    <text x="46" y="54" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" font-weight="600" fill="#f8fafc">Mantras</text>
+  </g>
+
+  <!-- Tile 3: SCORM Content Frame -->
+  <g transform="translate(276, 28)">
+    <rect width="92" height="66" rx="14" fill="#ffffff" stroke="#00897b" stroke-opacity="0.35" stroke-width="2"/>
+    <rect x="12" y="12" width="68" height="28" rx="6" fill="#e0f2f1"/>
+    <line x1="20" y1="22" x2="54" y2="22" stroke="#00897b" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="20" y1="30" x2="42" y2="30" stroke="#00897b" stroke-width="2.5" stroke-linecap="round" opacity="0.6"/>
+    <polygon points="64,20 72,26 64,32" fill="#00897b"/>
+    <text x="46" y="54" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="#202124">Content Frame</text>
+  </g>
+
+  <!-- Tile 4: Geoid & Timeline -->
+  <g transform="translate(108, 108)">
+    <rect width="96" height="64" rx="14" fill="#ffffff" stroke="#e37400" stroke-opacity="0.35" stroke-width="2"/>
+    <circle cx="30" cy="28" r="12" fill="#fef3e0" stroke="#e37400" stroke-width="1.8"/>
+    <ellipse cx="30" cy="28" rx="5.5" ry="12" stroke="#e37400" stroke-width="1.3"/>
+    <line x1="18" y1="28" x2="42" y2="28" stroke="#e37400" stroke-width="1.3"/>
+    <text x="48" y="25" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="#202124">Geoid &amp;</text>
+    <text x="48" y="37" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#5f6368">Timeline</text>
+    <text x="14" y="54" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="#e37400">Interactive tools</text>
+  </g>
+
+  <!-- Tile 5: Well-being & Swedish Learning -->
+  <g transform="translate(216, 108)">
+    <rect width="96" height="64" rx="14" fill="#ffffff" stroke="#8430ce" stroke-opacity="0.35" stroke-width="2"/>
+    <rect x="14" y="13" width="24" height="24" rx="7" fill="#f3e8fd"/>
+    <path d="M21 25 L26 20 L31 25 M26 20 V31" stroke="#8430ce" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="44" y="24" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="#202124">Learning</text>
+    <text x="44" y="36" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#5f6368">&amp; Calm</text>
+    <text x="14" y="54" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="#8430ce">+8 Web Apps</text>
+  </g>
+</svg>

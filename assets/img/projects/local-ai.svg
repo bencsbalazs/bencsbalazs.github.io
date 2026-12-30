@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200" fill="none">
+  <defs>
+    <linearGradient id="la-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1a73e8"/>
+      <stop offset="100%" stop-color="#3949ab"/>
+    </linearGradient>
+    <linearGradient id="la-soft" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e8f0fe"/>
+      <stop offset="100%" stop-color="#e8eaf6"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Subtle background orbit -->
+  <circle cx="130" cy="100" r="68" fill="url(#la-soft)"/>
+  <circle cx="130" cy="100" r="78" stroke="#1a73e8" stroke-opacity="0.18" stroke-width="1.5" stroke-dasharray="5 5"/>
+
+  <!-- Local machine / privacy shield emblem -->
+  <path d="M130 42 L176 62 V102 C176 132 156 150 130 160 C104 150 84 132 84 102 V62 Z" fill="#ffffff" stroke="url(#la-grad)" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Neural chat spark inside shield -->
+  <circle cx="130" cy="96" r="22" fill="#e8f0fe"/>
+  <path d="M130 78 L134.5 91.5 L148 96 L134.5 100.5 L130 114 L125.5 100.5 L112 96 L125.5 91.5 Z" fill="url(#la-grad)"/>
+  <!-- Lock dot at bottom of shield -->
+  <rect x="122" y="128" width="16" height="12" rx="3" fill="#1a73e8"/>
+  <path d="M126 128 V124 C126 121.8 127.8 120 130 120 C132.2 120 134 121.8 134 124 V128" stroke="#1a73e8" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Streaming chat UI preview on the right -->
+  <rect x="218" y="34" width="174" height="132" rx="14" fill="#ffffff" stroke="#dadce0" stroke-width="1.5"/>
+  <!-- Top bar -->
+  <circle cx="234" cy="48" r="3.5" fill="#ea4335" opacity="0.75"/>
+  <circle cx="246" cy="48" r="3.5" fill="#fbbc04" opacity="0.75"/>
+  <circle cx="258" cy="48" r="3.5" fill="#34a853" opacity="0.75"/>
+  <text x="378" y="51" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="600" fill="#5f6368">Ollama · Local</text>
+  <line x1="218" y1="60" x2="392" y2="60" stroke="#f1f3f4" stroke-width="1.5"/>
+
+  <!-- User bubble -->
+  <rect x="282" y="72" width="96" height="22" rx="11" fill="url(#la-grad)"/>
+  <line x1="296" y1="83" x2="362" y2="83" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.9"/>
+
+  <!-- Local AI streaming response bubble -->
+  <rect x="232" y="104" width="128" height="46" rx="11" fill="#e8f0fe" stroke="#1a73e8" stroke-opacity="0.22" stroke-width="1"/>
+  <line x1="244" y1="118" x2="344" y2="118" stroke="#1a73e8" stroke-width="3" stroke-linecap="round" opacity="0.85"/>
+  <line x1="244" y1="129" x2="330" y2="129" stroke="#1a73e8" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  <line x1="244" y1="140" x2="294" y2="140" stroke="#1a73e8" stroke-width="3" stroke-linecap="round" opacity="0.4"/>
+  <!-- Streaming cursor -->
+  <rect x="301" y="135" width="4" height="10" rx="1.5" fill="#1a73e8"/>
+
+  <!-- Connector beam -->
+  <path d="M180 100 H218" stroke="#1a73e8" stroke-width="2.5" stroke-dasharray="4 4"/>
+  <circle cx="199" cy="100" r="4" fill="#1a73e8"/>
+</svg>
