@@ -1,14 +1,9 @@
-body {
-  font-family: 'Inter', sans-serif;
-  background-color: #f8f9fa;
-}
-
 .pyramid-container {
   position: relative;
-  width: 40vw;
-  height: 34vw;
-  max-width: 500px;
-  max-height: 420px;
+  width: min(40vw, 480px);
+  height: min(34vw, 408px);
+  min-width: 280px;
+  min-height: 238px;
   clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
 }
 
@@ -19,11 +14,12 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: white;
-  font-weight: bold;
-  font-size: 1.2rem;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 1.05rem;
   cursor: pointer;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .level:hover {
@@ -32,7 +28,7 @@ body {
 }
 
 .level.active {
-  box-shadow: 0 0 1.5rem rgba(255, 255, 255, 0.8);
+  box-shadow: 0 0 1.5rem rgba(255, 255, 255, 0.85);
   transform: scale(1.03);
   z-index: 10;
 }
@@ -55,19 +51,11 @@ body {
 }
 .level-1 {
   top: 77.2%;
-  background-color: #ffc47f;
-}
-
-.tooltip-inner {
-  color: white;
-  font-size: 1rem;
-  padding: 1rem;
-  border-radius: 0.5rem;
-  text-align: center;
+  background-color: #e38c34;
 }
 
 .desc-1 {
-  background-color: #ffc47f;
+  background-color: #e38c34;
 }
 .desc-2 {
   background-color: #f89679;
@@ -84,10 +72,10 @@ body {
 
 @media (max-width: 768px) {
   .pyramid-container {
-    width: 70vw;
-    height: 59.5vw;
+    width: 78vw;
+    height: 66.3vw;
   }
   .level {
-    font-size: 1rem;
+    font-size: 0.92rem;
   }
 }

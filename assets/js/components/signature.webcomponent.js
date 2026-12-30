@@ -2,29 +2,53 @@ import { LitElement, html, nothing } from 'https://cdn.jsdelivr.net/npm/lit@3.2.
 import { map } from 'https://cdn.jsdelivr.net/npm/lit@3.2.0/directives/map.js/+esm';
 
 class BlsSignature extends LitElement {
-
     static get properties() {
         return {
             appTitle: { type: String, attribute: 'app-title' },
             copyright: { type: String },
-            _assetsLoaded: { state: true }
+            _assetsLoaded: { state: true },
         };
     }
 
     constructor() {
         super();
         this.appTitle = '';
-        this.copyright = `&copy; Balázs Bencs 2009-${new Date().getFullYear()}`;
+        this.copyright = `© 2009 - ${new Date().getFullYear()} Balázs Bencs`;
         this._assetsLoaded = false;
     }
 
     static get _socialLinkData() {
         return [
-            { type: 'facebook', icon: 'bi-facebook', url: 'https://www.facebook.com/balazs.bencs.9', title: 'Me on Facebook' },
-            { type: 'github', icon: 'bi-github', url: 'https://github.com/bencsbalazs', title: 'Me on Github' },
-            { type: 'instagram', icon: 'bi-instagram', url: 'https://www.instagram.com/bencsbalazs/', title: 'Me on Instagram' },
-            { type: 'linkedin', icon: 'bi-linkedin', url: 'https://www.linkedin.com/in/bencsbalazs/', title: 'Me on Linkedin' },
-            { type: 'blogger', icon: 'bi-journals', url: 'https://balazsbencs.blogspot.com/', title: 'Me on Blogger' }
+            {
+                type: 'facebook',
+                icon: 'bi-facebook',
+                url: 'https://www.facebook.com/balazs.bencs.9',
+                label: 'Balázs on Facebook (opens in a new tab)',
+            },
+            {
+                type: 'github',
+                icon: 'bi-github',
+                url: 'https://github.com/bencsbalazs',
+                label: 'Balázs on GitHub (opens in a new tab)',
+            },
+            {
+                type: 'instagram',
+                icon: 'bi-instagram',
+                url: 'https://www.instagram.com/bencsbalazs/',
+                label: 'Balázs on Instagram (opens in a new tab)',
+            },
+            {
+                type: 'linkedin',
+                icon: 'bi-linkedin',
+                url: 'https://www.linkedin.com/in/bencsbalazs/',
+                label: 'Balázs on LinkedIn (opens in a new tab)',
+            },
+            {
+                type: 'blogger',
+                icon: 'bi-journals',
+                url: 'https://balazsbencs.blogspot.com/',
+                label: 'Balázs on Blogger (opens in a new tab)',
+            },
         ];
     }
 
@@ -38,36 +62,44 @@ class BlsSignature extends LitElement {
     }
 
     async _initAssets() {
-        const resources = {
-            css: 'https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css',
-            icons: 'https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css',
-            js: 'https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js'
-        };
+        const resources = [
+            { type: 'link', url: '/assets/img/favicon.png', rel: 'icon' },
+            { type: 'link', url: '/assets/vendor/bootstrap/css/bootstrap.min.css', rel: 'stylesheet' },
+            {
+                type: 'link',
+                url: 'https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css',
+                rel: 'stylesheet',
+                integrity: 'sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+',
+                crossOrigin: 'anonymous',
+            },
+            { type: 'link', url: '/assets/css/style.css', rel: 'stylesheet' },
+            { type: 'script', url: '/assets/vendor/bootstrap/js/bootstrap.bundle.min.js' },
+        ];
 
         try {
-            await Promise.all([
-                this._loadResource('link', resources.css),
-                this._loadResource('link', resources.icons),
-                this._loadResource('script', resources.js)
-            ]);
-
-            console.log('Bootstrap assets loaded. Rendering Lit menu...');
+            await Promise.all(resources.map((res) => this._loadResource(res)));
             this._assetsLoaded = true;
-
         } catch (error) {
-            console.error('Hiba történt a Bootstrap betöltése közben:', error);
+            console.error('Failed to load shared frontpage assets:', error);
+            this._assetsLoaded = true;
         }
     }
 
-    _loadResource(type, url) {
+    _loadResource({ type, url, rel = 'stylesheet', integrity, crossOrigin }) {
         return new Promise((resolve, reject) => {
             const selector = type === 'link' ? `link[href="${url}"]` : `script[src="${url}"]`;
             if (document.querySelector(selector)) return resolve();
 
             const el = document.createElement(type);
             if (type === 'link') {
-                el.rel = 'stylesheet';
+                el.rel = rel;
                 el.href = url;
+                if (integrity) el.integrity = integrity;
+                if (crossOrigin) el.crossOrigin = crossOrigin;
+                if (rel === 'icon') {
+                    document.head.appendChild(el);
+                    return resolve();
+                }
             } else {
                 el.src = url;
                 el.async = true;
@@ -82,46 +114,75 @@ class BlsSignature extends LitElement {
     render() {
         if (!this._assetsLoaded) return nothing;
         return html`
-      <nav class="navbar navbar-expand-lg bg-dark navbar-dark sticky-top">
-        <div class="container-fluid">
-          <h2 class="navbar-brand my-auto">${this.appTitle}</h2>
-          
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" 
-                  data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" 
-                  aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-          </button>
-          
-          <div class="collapse navbar-collapse" id="navbarSupportedContent">
-            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-              <li class="nav-item">
-                <a class="nav-link text-white" href="/">
-                  <i class="bi bi-house-door"></i> Home
-                </a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link text-white" href="/app/index.html">
-                  <i class="bi bi-collection"></i> All applications
-                </a>
-              </li>
-            </ul>
-            
-            <div class="navbar-nav social-links d-flex flex-row">
-              ${map(BlsSignature._socialLinkData, (link) => html`
-                <a href="${link.url}" title="${link.title}" target="_blank" class="nav-link mx-1 ${link.type}">
-                  <i class="bi ${link.icon} text-white"></i>
-                </a>
-              `)}
-            </div>
-            
-            <span class="nav-item text-white my-auto ms-3">
-              <span .innerHTML="${this.copyright}"></span>
-            </span>
-          </div>
-        </div>
-      </nav>
-    `;
+            <nav class="navbar navbar-expand-lg navbar-dark sticky-top app-navbar">
+                <div class="container-fluid px-3 px-lg-4">
+                    <a class="navbar-brand" href="/">
+                        <img
+                            src="/assets/img/profile-img.jpg"
+                            id="navProfile"
+                            class="nav-profile-img"
+                            alt="Balázs' profile" />
+                        <span>Balázs Bencs</span>
+                    </a>
+
+                    <button
+                        class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#signatureNavbarContent"
+                        aria-controls="signatureNavbarContent"
+                        aria-expanded="false"
+                        aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+
+                    <div class="collapse navbar-collapse" id="signatureNavbarContent">
+                        <ul class="navbar-nav mx-auto align-items-lg-center gap-lg-2">
+                            <li class="nav-item">
+                                <a class="nav-link" href="/">
+                                    <i class="bi bi-house-door me-1" aria-hidden="true"></i>Home
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="/app/index.html">
+                                    <i class="bi bi-grid me-1" aria-hidden="true"></i>All Apps
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="/#projects">Projects</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="mailto:bencsbalazs@gmail.com?subject=Inquiry">Hire Me</a>
+                            </li>
+                            ${this.appTitle
+                                ? html`<li class="nav-item ms-lg-3 my-2 my-lg-0">
+                                      <span class="app-navbar-title">${this.appTitle}</span>
+                                  </li>`
+                                : nothing}
+                        </ul>
+
+                        <div class="navbar-nav navbar-right social-links d-flex flex-row justify-content-end">
+                            ${map(
+                                BlsSignature._socialLinkData,
+                                (link) => html`
+                                    <a
+                                        href="${link.url}"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="nav-link ${link.type}">
+                                        <i class="bi ${link.icon}" aria-hidden="true"></i>
+                                        <span class="visually-hidden">${link.label}</span>
+                                    </a>
+                                `
+                            )}
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        `;
     }
 }
 
-customElements.define('bls-signature', BlsSignature);
+if (!customElements.get('bls-signature')) {
+    customElements.define('bls-signature', BlsSignature);
+}

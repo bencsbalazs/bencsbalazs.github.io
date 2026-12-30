@@ -12,8 +12,10 @@ class FramesComponent extends HTMLElement {
 
     async connectedCallback() {
         await this.loadData();
-        this.render();
-        this.startTimer();
+        if (this.data) {
+            this.render();
+            this.startTimer();
+        }
     }
 
     disconnectedCallback() {
@@ -26,7 +28,7 @@ class FramesComponent extends HTMLElement {
             this.data = await response.json();
             this.currentCategory = Object.keys(this.data.categories)[0];
             this.currentCharacter = Object.keys(this.data.categories[this.currentCategory].characters)[0];
-            this.currentPrivacy = Object.keys(this.data.categories[this.currentCategory].privacy)[0]
+            this.currentPrivacy = Object.keys(this.data.categories[this.currentCategory].privacy)[0];
         } catch (error) {
             console.error('Error loading frames.json:', error);
         }
@@ -49,93 +51,112 @@ class FramesComponent extends HTMLElement {
         const quote = this.quotes[this.currentQuoteIndex];
 
         this.shadowRoot.innerHTML = `
-            <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-            <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+            <link rel="stylesheet" href="/assets/vendor/bootstrap/css/bootstrap.min.css">
+            <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+" crossorigin="anonymous">
+            <link rel="stylesheet" href="/assets/css/style.css">
             <style>
                 :host {
-                    --primary-color: #6c5ce7;
-                    --secondary-color: #a29bfe;
-                    --background-color: #2d3436;
-                    --text-color: #dfe6e9;
-                    --card-background: #353b48;
+                    display: block;
+                    --_primary: var(--bs-primary, #1a73e8);
+                    --_primary-dark: #174ea6;
+                    --_surface: #ffffff;
+                    --_surface-alt: #f8f9fa;
+                    --_text-heading: #202124;
+                    --_text-body: #5f6368;
                 }
-                .card {
-                    background-color: var(--card-background);
-                    color: var(--text-color);
-                    border: none;
-                    border-radius: 15px;
-                    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+                .frames-card {
+                    max-width: 760px;
+                    margin: 0 auto;
+                    background: var(--_surface);
+                    color: var(--_text-body);
+                    border: 1px solid rgba(32, 33, 36, 0.08);
+                    border-radius: 1rem;
+                    box-shadow: 0 4px 20px -6px rgba(32, 33, 36, 0.08);
                 }
                 .form-select {
-                    background-color: #555;
-                    color: var(--text-color);
-                    border-color: #444;
+                    background-color: var(--_surface-alt);
+                    color: var(--_text-heading);
+                    border-color: #dadce0;
+                    border-radius: 0.65rem;
                 }
                 .character-image {
-                    width: 120px;
-                    height: 120px;
+                    width: 112px;
+                    height: 112px;
                     border-radius: 50%;
                     object-fit: cover;
-                    border: 4px solid var(--primary-color);
+                    border: 3px solid var(--_primary);
                     padding: 3px;
-                    background-color: var(--background-color);
+                    background-color: var(--_surface);
                 }
                 .quote-container {
                     opacity: 1;
-                    transition: opacity 0.5s ease-in-out;
+                    transition: opacity 0.45s ease-in-out;
                 }
                 .quote-container.fade-out {
                     opacity: 0;
                 }
                 .speech-bubble {
                     position: relative;
-                    background: var(--primary-color);
-                    color: white;
-                    border-radius: .4em;
-                    padding: 1.2em;
-                    font-size: 1.1em;
-                    font-style: italic;
+                    background: #e8f0fe;
+                    color: var(--_text-heading);
+                    border: 1px solid rgba(26, 115, 232, 0.22);
+                    border-radius: 1rem;
+                    padding: 1.5rem 1.75rem;
+                    font-family: Georgia, 'Times New Roman', serif;
+                    font-size: 1.15rem;
+                    line-height: 1.65;
                 }
                 .speech-bubble:after {
                     content: '';
                     position: absolute;
-                    bottom: 0;
+                    bottom: -14px;
                     left: 50%;
+                    transform: translateX(-50%);
                     width: 0;
                     height: 0;
-                    border: 20px solid transparent;
-                    border-top-color: var(--primary-color);
-                    border-bottom: 0;
-                    border-left: 0;
-                    margin-left: -10px;
-                    margin-bottom: -20px;
+                    border-left: 12px solid transparent;
+                    border-right: 12px solid transparent;
+                    border-top: 14px solid #e8f0fe;
                 }
                 .btn-control {
-                    background: transparent;
-                    border: 1px solid var(--primary-color);
-                    color: var(--primary-color);
+                    background: #ffffff;
+                    border: 1px solid rgba(26, 115, 232, 0.35);
+                    color: var(--_primary);
                     border-radius: 50%;
                     width: 40px;
                     height: 40px;
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    transition: background-color 0.2s ease, color 0.2s ease;
                 }
                 .btn-control:hover {
-                    background: var(--primary-color);
-                    color: white;
+                    background: var(--_primary);
+                    border-color: var(--_primary);
+                    color: #ffffff;
+                }
+                .progress {
+                    background-color: #e8f0fe;
+                    border-radius: 999px;
                 }
                 .progress-bar {
-                    background-color: var(--primary-color);
+                    background-color: var(--_primary);
+                }
+                .character-name {
+                    color: var(--_text-heading);
+                    font-weight: 600;
                 }
             </style>
-            <div class="container my-5">
-                <div class="card p-4">
-                    <div class="row mb-4">
+            <div class="container">
+                <div class="frames-card p-4 p-md-5">
+                    <div class="row g-3 mb-4">
                         <div class="col-md-6">
-                            <select id="category-select" class="form-select">
+                            <select id="category-select" class="form-select" aria-label="Category">
                                 ${categories.map(cat => `<option value="${cat}" ${this.currentCategory === cat ? 'selected' : ''}>${cat}</option>`).join('')}
                             </select>
                         </div>
                         <div class="col-md-6">
-                            <select id="character-select" class="form-select">
+                            <select id="character-select" class="form-select" aria-label="Character">
                                 ${this.characters.map(char => `<option value="${char}" ${this.currentCharacter === char ? 'selected' : ''}>${char}</option>`).join('')}
                             </select>
                         </div>
@@ -145,17 +166,17 @@ class FramesComponent extends HTMLElement {
                             <p class="mb-0">${quote}</p>
                         </div>
                         <img src="${this.currentCharacterData.image}" alt="${this.currentCharacter}" class="character-image mt-3">
-                        <h4 class="mt-3 mb-0">${this.currentCharacter}</h4>
-                        <p><cite>${this.currentCategory}</cite></p>
+                        <h4 class="character-name mt-3 mb-1">${this.currentCharacter}</h4>
+                        <p class="text-muted small mb-0"><cite>${this.currentCategory}</cite></p>
                     </div>
                     <div class="card-footer bg-transparent border-0 d-flex justify-content-center align-items-center pt-4">
-                        <button id="prev-btn" class="btn btn-control mx-2"><i class="bi bi-arrow-left"></i></button>
-                        <div class="progress mx-3" style="width: 50%; height: 5px;">
+                        <button type="button" id="prev-btn" class="btn-control mx-2" aria-label="Previous quote"><i class="bi bi-arrow-left" aria-hidden="true"></i></button>
+                        <div class="progress mx-3" style="width: 50%; height: 6px;">
                             <div id="timer-bar" class="progress-bar" role="progressbar" style="width: 0%;"></div>
                         </div>
-                        <button id="next-btn" class="btn btn-control mx-2"><i class="bi bi-arrow-right"></i></button>
+                        <button type="button" id="next-btn" class="btn-control mx-2" aria-label="Next quote"><i class="bi bi-arrow-right" aria-hidden="true"></i></button>
                     </div>
-                    <div class="text-muted text-right">${this.currentPrivacy}</div>
+                    <div class="text-muted small text-end mt-2">${this.currentPrivacy}</div>
                 </div>
             </div>
         `;
@@ -184,6 +205,7 @@ class FramesComponent extends HTMLElement {
 
     changeQuote(next = true) {
         const quoteContainer = this.shadowRoot.querySelector('.quote-container');
+        if (!quoteContainer) return;
         quoteContainer.classList.add('fade-out');
 
         setTimeout(() => {
@@ -194,7 +216,7 @@ class FramesComponent extends HTMLElement {
             }
             this.render();
             this.resetTimer();
-        }, 1000);
+        }, 500);
     }
 
     showNext() {
@@ -230,4 +252,6 @@ class FramesComponent extends HTMLElement {
     }
 }
 
-customElements.define('frames-component', FramesComponent);
+if (!customElements.get('frames-component')) {
+    customElements.define('frames-component', FramesComponent);
+}

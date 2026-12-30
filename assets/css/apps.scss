@@ -1,0 +1,284 @@
+// Shared frontpage-aligned styles for all sub-applications under /app/
+
+.app-body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: $surface-alt;
+    color: $text-secondary;
+    font-family: $font-family-base;
+}
+
+.app-main {
+    flex: 1 1 auto;
+    padding-block: clamp(1.75rem, 3.5vw, 3rem);
+}
+
+// Frontpage-matched navbar inside frame-component & bls-signature
+.app-navbar {
+    background: rgba(0, 0, 0, 0.78) !important;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: $shadow-1;
+
+    .navbar-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.65rem;
+        color: $google-grey-100 !important;
+        font-family: $font-family-display;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    #navProfile,
+    .nav-profile-img {
+        width: 2.65rem;
+        height: 2.65rem;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid rgba(232, 240, 254, 0.35);
+    }
+
+    .app-navbar-title {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.25rem 0.85rem;
+        border-radius: $border-radius-pill;
+        background: rgba(232, 240, 254, 0.12);
+        border: 1px solid rgba(232, 240, 254, 0.22);
+        color: $google-blue-light;
+        font-size: 0.85rem;
+        font-weight: 500;
+        letter-spacing: 0.01em;
+    }
+
+    .nav-link {
+        color: $google-grey-100 !important;
+        font-weight: 500;
+        text-decoration: none;
+
+        &:hover {
+            color: $google-blue-light !important;
+            text-decoration: none;
+        }
+
+        &.active {
+            color: $google-blue-light !important;
+            font-weight: 700;
+            border-bottom: 2px solid $google-blue-light;
+        }
+    }
+
+    .social-links .nav-link {
+        padding-inline: 0.5rem;
+        font-size: 1.05rem;
+    }
+}
+
+// Elevated frontpage-style card container for apps
+.app-card {
+    background: $white;
+    color: $text-secondary;
+    border: 1px solid rgba(32, 33, 36, 0.08);
+    border-radius: 1rem;
+    box-shadow: 0 4px 20px -6px rgba(32, 33, 36, 0.08), 0 1px 3px rgba(32, 33, 36, 0.04);
+    padding: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.app-card-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(32, 33, 36, 0.08);
+
+    h2,
+    h3,
+    h4 {
+        margin: 0;
+        font-family: $font-family-display;
+        color: $text-primary;
+        font-weight: 600;
+    }
+}
+
+// Frontpage-matched pill navigation (matches #projects filter pills)
+.app-nav-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.75rem;
+
+    .nav-link {
+        border: 1px solid $border-color;
+        background: $white;
+        color: $text-secondary;
+        font-weight: 500;
+        font-size: 0.875rem;
+        padding: 0.45rem 1.05rem;
+        border-radius: $border-radius-pill;
+        text-decoration: none;
+        transition: $transition-base;
+
+        &:hover:not(.disabled) {
+            background: $surface-alt;
+            color: $primary;
+            border-color: $primary;
+            text-decoration: none;
+        }
+
+        &.active {
+            background: $primary;
+            color: $white;
+            border-color: $primary;
+            box-shadow: 0 4px 12px rgba(26, 115, 232, 0.28);
+        }
+
+        &.disabled {
+            opacity: 0.5;
+        }
+    }
+}
+
+// Frontpage-matched clean tables inside apps
+.app-table {
+    width: 100%;
+    margin-bottom: 0;
+    color: $text-secondary;
+
+    thead th {
+        background: $surface-alt;
+        color: $text-primary;
+        font-family: $font-family-display;
+        font-weight: 600;
+        font-size: 0.85rem;
+        letter-spacing: 0.02em;
+        border-bottom: 1px solid $border-color;
+        padding: 0.85rem 1rem;
+    }
+
+    tbody td {
+        padding: 0.75rem 1rem;
+        border-color: rgba(32, 33, 36, 0.08);
+        vertical-align: middle;
+    }
+
+    tfoot th,
+    tfoot td {
+        background: $google-blue-light;
+        color: $text-primary;
+        font-weight: 700;
+        padding: 0.85rem 1rem;
+        border-top: 1px solid rgba(26, 115, 232, 0.22);
+    }
+}
+
+// Frontpage-matched interactive category & app tiles (/app/index.html)
+.app-hub-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.85rem;
+    height: 100%;
+    min-height: 180px;
+    padding: 2rem 1.5rem;
+    background: $white;
+    border: 1px solid rgba(32, 33, 36, 0.08);
+    border-radius: 1rem;
+    color: $text-primary;
+    text-decoration: none;
+    box-shadow: 0 2px 10px rgba(32, 33, 36, 0.05);
+    transition: box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
+
+    &:hover {
+        border-color: rgba(26, 115, 232, 0.38);
+        box-shadow: 0 16px 32px -12px rgba(26, 115, 232, 0.18), 0 4px 12px rgba(32, 33, 36, 0.05);
+        color: $primary;
+        text-decoration: none;
+
+        .app-hub-icon {
+            background: $primary;
+            border-color: $primary;
+            color: $white;
+        }
+    }
+
+    &:focus-visible {
+        outline: 2px solid $primary;
+        outline-offset: 3px;
+    }
+
+    h3 {
+        margin: 0;
+        font-family: $font-family-display;
+        font-size: 1.15rem;
+        font-weight: 600;
+    }
+
+    p {
+        margin: 0;
+        font-size: 0.875rem;
+        color: $text-secondary;
+    }
+}
+
+.app-hub-icon {
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(26, 115, 232, 0.08);
+    border: 1px solid rgba(26, 115, 232, 0.2);
+    color: $primary;
+    font-size: 1.5rem;
+    transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .app-hub-tile {
+        transition:
+            transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+            box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+            border-color 0.25s ease;
+
+        &:hover {
+            transform: translateY(-5px);
+        }
+    }
+}
+
+// Frontpage-matched footer rendered by frame-component
+#footer.app-footer {
+    background: $surface-alt;
+    color: $text-secondary;
+    border-top: 1px solid $border-color;
+
+    h6 {
+        color: $text-primary;
+        font-family: $font-family-display;
+    }
+
+    a {
+        color: $primary;
+        text-decoration: none;
+
+        &:hover {
+            color: $google-blue-dark;
+            text-decoration: underline;
+        }
+    }
+
+    .app-footer-bottom {
+        border-top: 1px solid $border-color;
+        color: $text-secondary;
+        font-size: 0.9rem;
+    }
+}

@@ -1,117 +1,119 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
-    <title>Balázs Bencs'</title>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Interactive learning, well-being, and utility web applications by Balázs Bencs." />
+    <title>Balázs Bencs — Applications</title>
     <load-resources></load-resources>
     <script
       src="frame.webcomponent.js"
       defer></script>
-  </head>
-  <style>
-    .card.underdevelopment {
-      position: relative;
-      overflow: hidden;
-    }
+    <style>
+      .card.underdevelopment {
+        position: relative;
+        overflow: hidden;
+      }
 
-    .card.underdevelopment::after {
-      content: 'Development';
-      position: absolute;
-      top: 1.2rem;
-      right: -1.4rem;
-      background-color: #ffc107;
-      color: #343a40;
-      padding: 0 1.5rem;
-      transform: rotate(45deg);
-      font-weight: bold;
-      font-size: 0.6rem;
-      text-align: center;
-      z-index: 10;
-    }
-    .full-screen-section {
-      min-height: 100vh;
-      display: none; /* Hidden by default */
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      padding: 5rem 2rem;
-      opacity: 0;
-      transition: opacity 0.4s ease-in-out;
-    }
-    .full-screen-section.is-active {
-      display: flex;
-    }
-    .full-screen-section.is-visible {
-      opacity: 1;
-    }
-    .menu-tile {
-      background-color: #f8f9fa;
-      border: 1px solid #dee2e6;
-      border-radius: 0.5rem;
-      padding: 2rem;
-      text-align: center;
-      width: 100%;
-      height: 150px;
-      text-decoration: none;
-      color: #212529;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-    .menu-tile:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
-    }
-    .menu-tile h3 {
-      margin: 0;
-    }
-    .section-content {
-      max-width: 960px;
-      width: 100%;
-    }
-  </style>
-  <body>
-    <frame-component type="header"></frame-component>
-    <main>
+      .card.underdevelopment::after {
+        content: 'In Dev';
+        position: absolute;
+        top: 0.9rem;
+        right: 0.9rem;
+        background-color: #fef3c7;
+        color: #92400e;
+        border: 1px solid #fde68a;
+        padding: 0.15rem 0.65rem;
+        border-radius: 999px;
+        font-weight: 600;
+        font-size: 0.72rem;
+        letter-spacing: 0.02em;
+      }
+
+      .full-screen-section {
+        min-height: calc(100vh - 220px);
+        display: none;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: clamp(2rem, 4vw, 4rem) 1rem;
+        opacity: 0;
+        transition: opacity 0.35s ease-in-out;
+      }
+
+      .full-screen-section.is-active {
+        display: flex;
+      }
+
+      .full-screen-section.is-visible {
+        opacity: 1;
+      }
+
+      .section-content {
+        max-width: 980px;
+        width: 100%;
+      }
+    </style>
+  </head>
+  <body class="app-body">
+    <frame-component
+      type="header"
+      home-text="Applications"></frame-component>
+    <main class="app-main">
       <section
         id="menu-section"
         class="full-screen-section is-active is-visible">
         <div
           id="menu"
           class="container">
-          <div class="row justify-content-center text-center">
-            <div class="col-12 mb-5">
-              <h1>Learning & Well-being</h1>
-              <p class="lead">Select a category to start</p>
-            </div>
-            <div class="col-md-6 col-lg-3 mb-4">
+          <div class="section-title text-center mb-5">
+            <h1 class="display-5 fw-bold text-dark">Learning &amp; Well-being</h1>
+            <p class="lead text-muted">Select a category to explore interactive mini-applications</p>
+          </div>
+          <div class="row g-4 justify-content-center text-center">
+            <div class="col-md-6 col-lg-3">
               <a
                 href="#"
                 data-target="goodtoknow"
-                class="menu-tile d-flex flex-column justify-content-center"
-                ><h3>Good to know</h3></a
-              >
+                class="app-hub-tile">
+                <span class="app-hub-icon" aria-hidden="true"><i class="bi bi-lightbulb"></i></span>
+                <h3>Good to know</h3>
+                <p>Geoid, π, Tabernacle &amp; timelines</p>
+              </a>
             </div>
-            <div class="col-md-6 col-lg-3 mb-4">
+            <div class="col-md-6 col-lg-3">
               <a
                 href="#"
                 data-target="wellbeing"
-                class="menu-tile d-flex flex-column justify-content-center"
-                ><h3>Well-being</h3></a
-              >
+                class="app-hub-tile">
+                <span class="app-hub-icon" aria-hidden="true"><i class="bi bi-heart-pulse"></i></span>
+                <h3>Well-being</h3>
+                <p>Mantras, autogen, pyramid &amp; smiles</p>
+              </a>
             </div>
-            <div class="col-md-6 col-lg-3 mb-4">
+            <div class="col-md-6 col-lg-3">
               <a
                 href="#"
                 data-target="framework"
-                class="menu-tile d-flex flex-column justify-content-center"
-                ><h3>Framework</h3></a
-              >
+                class="app-hub-tile">
+                <span class="app-hub-icon" aria-hidden="true"><i class="bi bi-window-stack"></i></span>
+                <h3>Framework</h3>
+                <p>SCORM 1.2 content player</p>
+              </a>
             </div>
-            <div class="col-md-6 col-lg-3 mb-4">
+            <div class="col-md-6 col-lg-3">
               <a
                 href="#"
                 data-target="learning"
-                class="menu-tile d-flex flex-column justify-content-center"
-                ><h3>Learning</h3></a
-              >
+                class="app-hub-tile">
+                <span class="app-hub-icon" aria-hidden="true"><i class="bi bi-translate"></i></span>
+                <h3>Learning</h3>
+                <p>Swedish vocabulary &amp; grammar</p>
+              </a>
             </div>
           </div>
         </div>
@@ -121,8 +123,10 @@
         id="goodtoknow"
         class="full-screen-section">
         <div class="container section-content">
-          <h2 class="text-center mb-5">Good to know</h2>
-          <div class="row"></div>
+          <div class="section-title text-center mb-4">
+            <h2 class="display-5 fw-bold">Good to know</h2>
+          </div>
+          <div class="row g-4"></div>
         </div>
       </section>
 
@@ -130,8 +134,10 @@
         id="wellbeing"
         class="full-screen-section">
         <div class="container section-content">
-          <h2 class="text-center mb-5">Well-being</h2>
-          <div class="row justify-content-center"></div>
+          <div class="section-title text-center mb-4">
+            <h2 class="display-5 fw-bold">Well-being</h2>
+          </div>
+          <div class="row g-4 justify-content-center"></div>
         </div>
       </section>
 
@@ -139,8 +145,10 @@
         id="framework"
         class="full-screen-section">
         <div class="container section-content">
-          <h2 class="text-center mb-5">Framework</h2>
-          <div class="row justify-content-center"></div>
+          <div class="section-title text-center mb-4">
+            <h2 class="display-5 fw-bold">Framework</h2>
+          </div>
+          <div class="row g-4 justify-content-center"></div>
         </div>
       </section>
 
@@ -148,12 +156,14 @@
         id="learning"
         class="full-screen-section">
         <div class="container section-content">
-          <h2 class="text-center mb-5">Learning</h2>
-          <div class="row justify-content-center"></div>
+          <div class="section-title text-center mb-4">
+            <h2 class="display-5 fw-bold">Learning</h2>
+          </div>
+          <div class="row g-4 justify-content-center"></div>
         </div>
       </section>
     </main>
-    <frame-component type="footer"> </frame-component>
+    <frame-component type="footer"></frame-component>
     <script src="resources.webcomponent.js"></script>
     <script>
       document.addEventListener('DOMContentLoaded', () => {
@@ -162,34 +172,34 @@
             {
               title: 'Distance of Makó and Jerusalem',
               description: 'A small application to show the distance between two points on Earth.',
-              buttonText: 'View',
+              buttonText: 'Open app',
               link: 'goodtoknow/geoid/',
               underDevelopment: false,
-              colClass: 'col-md-6 mb-4',
+              colClass: 'col-md-6',
             },
             {
               title: 'The first 5000 decimals of the π',
-              description: 'Just for fun, the first 5000 digits of Pi.',
-              buttonText: 'View',
+              description: 'Just for fun, the first 5000 digits of Pi and calculation methods.',
+              buttonText: 'Open app',
               link: 'goodtoknow/pi/',
               underDevelopment: false,
-              colClass: 'col-md-6 mb-4',
+              colClass: 'col-md-6',
             },
             {
               title: 'The price of the Tabernacle tent',
               description: 'An estimation of the cost of the Tabernacle described in the Bible.',
-              buttonText: 'View',
+              buttonText: 'Open app',
               link: 'goodtoknow/tabernacle/',
               underDevelopment: false,
-              colClass: 'col-md-6 mb-4',
+              colClass: 'col-md-6',
             },
             {
               title: 'Swedish & Hungarian inventions',
               description: 'A timeline comparing inventions from both countries.',
-              buttonText: 'View',
+              buttonText: 'Open app',
               link: 'goodtoknow/timeline/',
               underDevelopment: false,
-              colClass: 'col-md-6 mb-4',
+              colClass: 'col-md-6',
             },
           ],
           wellbeing: [
@@ -199,15 +209,15 @@
               buttonText: 'Get inspired',
               link: 'wellbeing/mantras/index.html',
               underDevelopment: false,
-              colClass: 'col-sm-12 my-2 col-md-6',
+              colClass: 'col-md-6',
             },
             {
               title: 'Autogen training',
-              description: 'A leaded training what is readed by the voice of the OS.',
+              description: 'A guided training read aloud by the browser speech engine.',
               buttonText: "Let's meditate",
               link: 'wellbeing/autogen/index.html',
               underDevelopment: true,
-              colClass: 'col-sm-12 my-2 col-md-6',
+              colClass: 'col-md-6',
             },
             {
               title: 'Inspiring activities',
@@ -215,44 +225,44 @@
               buttonText: "Let's see some smiles",
               link: 'wellbeing/smiles/index.html',
               underDevelopment: true,
-              colClass: 'col-sm-12 my-2 col-md-6',
+              colClass: 'col-md-6',
             },
             {
-              title: 'The Mashlow pyramid',
+              title: 'The Maslow pyramid',
               description: "What to do when you're not in a good mood?",
-              buttonText: 'See the advices',
+              buttonText: 'See the advice',
               link: 'wellbeing/pyramid/index.html',
               underDevelopment: true,
-              colClass: 'col-sm-12 my-2 col-md-6',
+              colClass: 'col-md-6',
             },
           ],
           framework: [
             {
               title: 'Content frame',
               description:
-                'This is the example of the content frame what uses the SCORM 1.2 standard. I use it for creating learning materials.',
+                'This is the example of the content frame using the SCORM 1.2 standard for creating learning materials.',
               buttonText: 'Start learning',
               link: 'contentframe/index.html',
               underDevelopment: true,
-              colClass: 'col-sm-12 my-2 col-md-8',
+              colClass: 'col-md-8',
             },
           ],
           learning: [
             {
               title: 'Swedish word lists',
-              description: 'Learn swedish words by topic',
+              description: 'Learn Swedish words by topic with pronunciation and IPA.',
               buttonText: 'Start learning',
               link: 'learning/swedish/words/index.html',
               underDevelopment: true,
-              colClass: 'col-sm-12 my-2 col-md-6',
+              colClass: 'col-md-6',
             },
             {
               title: 'Swedish grammar',
-              description: 'Learn swedish like from a book',
+              description: 'Learn Swedish step by step like from a book.',
               buttonText: 'Start learning',
               link: 'learning/swedish/grammar/index.html',
               underDevelopment: true,
-              colClass: 'col-sm-12 my-2 col-md-6',
+              colClass: 'col-md-6',
             },
           ],
         };
@@ -262,11 +272,13 @@
             const devClass = card.underDevelopment ? 'underdevelopment' : '';
             return `
               <div class="${card.colClass}">
-                <div class="card h-100 ${devClass}">
-                  <div class="card-body d-flex flex-column">
-                    <h5 class="card-title">${card.title}</h5>
-                    <p class="card-text">${card.description}</p>
-                    <a href="${card.link}" class="btn btn-primary mt-auto">${card.buttonText}</a>
+                <div class="card h-100 rounded-4 p-2 ${devClass}">
+                  <div class="card-body d-flex flex-column p-3">
+                    <h5 class="card-title fw-bold text-dark mb-2">${card.title}</h5>
+                    <p class="card-text text-muted mb-4 flex-grow-1">${card.description}</p>
+                    <div>
+                      <a href="${card.link}" class="btn btn-primary rounded-pill px-4">${card.buttonText}</a>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -278,8 +290,7 @@
             if (section) {
               const row = section.querySelector('.row');
               if (row) {
-                const cardsHtml = pageData[sectionId].map(cardTemplate).join('');
-                row.innerHTML = cardsHtml;
+                row.innerHTML = pageData[sectionId].map(cardTemplate).join('');
               }
             }
           }
@@ -287,7 +298,7 @@
 
         generateCards();
 
-        const transitionDuration = 400; // Must match CSS transition duration
+        const transitionDuration = 350;
 
         function switchView(targetId) {
           const currentSection = document.querySelector('.full-screen-section.is-active');
@@ -298,31 +309,33 @@
           }
 
           if (currentSection) {
-            currentSection.classList.remove('is-visible'); // Start fade out
+            currentSection.classList.remove('is-visible');
 
             setTimeout(() => {
-              currentSection.classList.remove('is-active'); // Set display: none after transition
+              currentSection.classList.remove('is-active');
 
-              targetSection.classList.add('is-active'); // Set display: flex
+              targetSection.classList.add('is-active');
               requestAnimationFrame(() => {
-                targetSection.classList.add('is-visible'); // Start fade in
+                targetSection.classList.add('is-visible');
               });
             }, transitionDuration);
           }
         }
 
-        // Add a "Back to Menu" button in each section for navigation
         const sections = document.querySelectorAll('.full-screen-section');
         sections.forEach(section => {
           if (section.id !== 'menu-section') {
             const contentDiv = section.querySelector('.section-content');
             if (contentDiv) {
+              const backWrap = document.createElement('div');
+              backWrap.className = 'text-center mt-5';
               const backButton = document.createElement('a');
               backButton.href = '#';
-              backButton.innerHTML = '&larr; Back to Menu';
-              backButton.classList.add('btn', 'btn-outline-secondary', 'mt-5');
+              backButton.innerHTML = '&larr; Back to Categories';
+              backButton.classList.add('btn', 'btn-secondary', 'rounded-pill', 'px-4');
               backButton.dataset.target = 'menu-section';
-              contentDiv.appendChild(backButton);
+              backWrap.appendChild(backButton);
+              contentDiv.appendChild(backWrap);
             }
           }
         });

@@ -1,11 +1,14 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0" />
-    <title>Smiles</title>
+    <meta
+      name="description"
+      content="Uplifting slideshow of smiling faces for a quick mood boost." />
+    <title>Balázs Bencs — Smiles</title>
     <load-resources></load-resources>
     <link
       rel="stylesheet"
@@ -14,13 +17,17 @@
       src="../../frame.webcomponent.js"
       defer></script>
   </head>
-  <body>
+  <body class="app-body">
     <frame-component
       type="header"
-      home-text="Get some inspiration...">
+      home-text="See smiling faces">
     </frame-component>
-    <slideshow-component></slideshow-component>
-    <frame-component type="footer"> </frame-component>
+    <main class="container app-main">
+      <div class="app-card p-3 p-md-4">
+        <slideshow-component></slideshow-component>
+      </div>
+    </main>
+    <frame-component type="footer"></frame-component>
     <script src="../../resources.webcomponent.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
     <script src="slideshow.webcomponent.js"></script>

@@ -20,11 +20,11 @@ class SlideshowComponent extends HTMLElement {
 
   adjustHeight() {
     const navbar = document.querySelector('frame-component[type="header"]');
-    const footer = document.querySelector('frame-component[type="footer"]');
-    const navbarHeight = navbar ? navbar.offsetHeight : 0;
-    const footerHeight = footer ? footer.offsetHeight : 0;
-
-    document.querySelector('.swiper').style.height = `calc(100vh - ${navbarHeight}px - ${footerHeight}px)`;
+    const navbarHeight = navbar ? navbar.offsetHeight : 64;
+    const swiperEl = this.querySelector('.swiper');
+    if (swiperEl) {
+      swiperEl.style.height = `clamp(360px, calc(100vh - ${navbarHeight + 120}px), 680px)`;
+    }
   }
 
   async loadImages() {
@@ -39,46 +39,54 @@ class SlideshowComponent extends HTMLElement {
       [this.images[i], this.images[j]] = [this.images[j], this.images[i]];
     }
 
-    this.slides = this.images.map((src, index) => `
-            <div class="swiper-slide">
-              <img src="${src}">
-            </div>
-          `).join('')
+    this.slides = this.images
+      .map(
+        (src, index) => `
+          <div class="swiper-slide">
+            <img src="${src}" alt="Smiling face ${index + 1}" loading="lazy" />
+          </div>
+        `
+      )
+      .join('');
   }
 
   render() {
     this.innerHTML = `
-    <style>
-      :host {
-        display: block;
-        width: 100%;
-        height: 100vh; 
-      }
-      .swiper {
-        width: 100%;
-        height: 100%;
-      }
-      .swiper-slide {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-      }
-      .swiper-slide img {
-        display: block;
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-      }
-    </style>
-    <div class="swiper">
-      <div class="swiper-wrapper">
-        ${this.slides}
+      <style>
+        slideshow-component {
+          display: block;
+          width: 100%;
+          --swiper-theme-color: #1a73e8;
+        }
+        slideshow-component .swiper {
+          width: 100%;
+          height: 62vh;
+          border-radius: 0.75rem;
+          background: #f8f9fa;
+        }
+        slideshow-component .swiper-slide {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          padding: 1rem;
+        }
+        slideshow-component .swiper-slide img {
+          display: block;
+          max-width: 100%;
+          max-height: 100%;
+          object-fit: contain;
+          border-radius: 0.75rem;
+        }
+      </style>
+      <div class="swiper">
+        <div class="swiper-wrapper">
+          ${this.slides}
+        </div>
+        <div class="swiper-pagination"></div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-scrollbar"></div>
       </div>
-      <div class="swiper-pagination"></div>
-      <div class="swiper-button-prev"></div>
-      <div class="swiper-button-next"></div>
-      <div class="swiper-scrollbar"></div>
-    </div>
     `;
   }
 
@@ -107,4 +115,6 @@ class SlideshowComponent extends HTMLElement {
   }
 }
 
-customElements.define('slideshow-component', SlideshowComponent);
+if (!customElements.get('slideshow-component')) {
+  customElements.define('slideshow-component', SlideshowComponent);
+}

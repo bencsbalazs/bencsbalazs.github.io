@@ -1,11 +1,21 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="hu">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1" />
-    <title>Swedish word list</title>
+    <meta
+      name="description"
+      content="Interactive Swedish vocabulary lists with Hungarian and English translations, IPA, and speech synthesis." />
+    <title>Balázs Bencs — Swedish Word List</title>
+    <load-resources></load-resources>
+    <script
+      src="../../../frame.webcomponent.js"
+      defer></script>
+    <script
+      src="../../../resources.webcomponent.js"
+      defer></script>
     <link
       rel="stylesheet"
       href="style.css" />
@@ -71,19 +81,25 @@
       });
     </script>
   </head>
-  <body>
-    <header>
-      <div class="wrap">
-        <h1 style="float: left">Swedish word list</h1>
-        <div style="float: right">
-          <span>Toggle columns: </span>
-          <img src="/assets/img/flags/ipa.png" class="flag" data-colnumber="3" alt="IPA" height="30">
-          <img src="/assets/img/flags/en.png" class="flag" data-colnumber="5" alt="EN" height="30">
-          <img src="/assets/img/flags/sv.png" class="flag" data-colnumber="1" alt="SV" height="30">
+  <body class="app-body">
+    <frame-component
+      type="header"
+      home-text="Swedish Word List"></frame-component>
+    <main class="container app-main">
+      <div class="words-toolbar app-card mb-4">
+        <div class="words-header-row">
+          <div>
+            <h1 class="display-6 fw-bold text-dark mb-1">Swedish word list</h1>
+            <div id="currentTopic" class="text-muted small"></div>
+          </div>
+          <div class="flag-toggles">
+            <span class="small text-muted fw-medium">Toggle columns:</span>
+            <img src="/assets/img/flags/ipa.png" class="flag" data-colnumber="3" alt="Toggle IPA column" height="28" />
+            <img src="/assets/img/flags/en.png" class="flag" data-colnumber="5" alt="Toggle English column" height="28" />
+            <img src="/assets/img/flags/sv.png" class="flag" data-colnumber="1" alt="Toggle Swedish column" height="28" />
+          </div>
         </div>
-        <div
-          style="clear: both"
-          class="controls">
+        <div class="controls">
           <div class="groupline">
             <label for="group">Category</label>
             <select id="group"></select>
@@ -97,55 +113,58 @@
             type="search"
             placeholder="Search (swedish / magyar / english / kiejtés / IPA)" />
           <button
+            type="button"
             id="playAll"
-            class="icon"
+            class="icon btn-action-primary"
             title="Play all">
             🔊 Play All
           </button>
           <button
+            type="button"
             id="stop"
-            class="icon"
+            class="icon btn-action-secondary"
             title="Stop">
             ⏹️ Stop
           </button>
           <span
-            class="badge"
+            class="words-count-badge"
             id="count"
             >0 words</span
           >
           <div class="groupline">
-            <label for="category">Menu language</label>
+            <label for="languageSelector">Menu language</label>
             <select id="languageSelector"></select>
           </div>
         </div>
       </div>
-    </header>
-    <main>
-      <div class="wrap">
-        <div id="currentTopic"></div>
-        <table>
-          <thead>
-            <tr>
-              <th>Swedish</th>
-              <th>Kiejtés</th>
-              <th>IPA</th>
-              <th>Magyar</th>
-              <th>English</th>
-              <th>🔊</th>
-            </tr>
-          </thead>
-          <tbody id="tbody"></tbody>
-        </table>
-        <p class="footer">
-          <ul>
-            <li>The pronunciation is read by the browser's <strong>Swedish (sv-SE)</strong> voice...</li>
-            <li>A magyar kiejtés közelítő, beszédközpontú segédlet a magyar anyanyelvűeknek.</li>
-            <li>IPAs are approximations, based on standard colloquial pronunciation.</li>
-            <li><a href="/">Home page</a></li>
-          </ul>
-        </p>
+
+      <div class="app-card p-0 overflow-hidden mb-4">
+        <div class="table-responsive">
+          <table class="words-table">
+            <thead>
+              <tr>
+                <th>Swedish</th>
+                <th>Kiejtés</th>
+                <th>IPA</th>
+                <th>Magyar</th>
+                <th>English</th>
+                <th>🔊</th>
+              </tr>
+            </thead>
+            <tbody id="tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="words-notes text-muted small">
+        <ul class="mb-0">
+          <li>The pronunciation is read by the browser's <strong>Swedish (sv-SE)</strong> voice.</li>
+          <li>A magyar kiejtés közelítő, beszédközpontú segédlet a magyar anyanyelvűeknek.</li>
+          <li>IPAs are approximations, based on standard colloquial pronunciation.</li>
+        </ul>
       </div>
     </main>
+    <frame-component type="footer"></frame-component>
     <script type="module" src="script.js"></script>
   </body>
 </html>

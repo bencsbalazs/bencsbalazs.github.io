@@ -1,11 +1,14 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0" />
-    <title>Frames</title>
+    <meta
+      name="description"
+      content="Inspiring quotes and perspectives by category." />
+    <title>Balázs Bencs — Frames</title>
     <load-resources></load-resources>
     <script
       src="../../frame.webcomponent.js"
@@ -15,13 +18,15 @@
       src="./frames.webcomponent.js"
       defer></script>
   </head>
-  <body>
+  <body class="app-body">
     <frame-component
       type="header"
-      home-text="Makes the life happier.">
+      home-text="Frames">
     </frame-component>
-    <frames-component></frames-component>
-    <frame-component type="footer"> </frame-component>
+    <main class="app-main">
+      <frames-component></frames-component>
+    </main>
+    <frame-component type="footer"></frame-component>
     <script src="../../resources.webcomponent.js"></script>
   </body>
 </html>

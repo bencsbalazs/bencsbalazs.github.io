@@ -1,19 +1,29 @@
-﻿<!DOCTYPE html>
+<!doctype html>
 <html lang="hu">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0" />
-    <title>SCORM Player Web Component</title>
+    <meta
+      name="description"
+      content="Interactive Swedish grammar lessons in the SCORM content player." />
+    <title>Balázs Bencs — Swedish Grammar</title>
+    <load-resources></load-resources>
+    <script
+      src="../../../frame.webcomponent.js"
+      defer></script>
+    <script
+      src="../../../resources.webcomponent.js"
+      defer></script>
     <script
       src="../../../contentframe/player.js"
       defer></script>
   </head>
-  <body>
-    <header class="text-center py-2 bg-white border-bottom">
-      <h5 class="m-0 text-primary">Learn swedish</h5>
-    </header>
+  <body class="app-body contentframe-body">
+    <frame-component
+      type="header"
+      home-text="Learn Swedish — Grammar"></frame-component>
     <main class="player-wrapper">
       <scorm-player
         slides="slides.md"
